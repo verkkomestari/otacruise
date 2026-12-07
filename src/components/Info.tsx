@@ -3,6 +3,7 @@ import InfoContent from './InfoContent'
 import InfoLink from './InfoLink'
 import { useParams } from 'react-router-dom'
 import infoList from '../assets/infoList'
+import NotFound from './NotFound'
 
 const InfoBackground = styled.div`
   min-height: 100vh;
@@ -48,7 +49,10 @@ const InfoNav = styled.ul`
 const Info = () => {
   const { id } = useParams()
 
-  const infoText = infoList.find((info) => info.id === id) ?? infoList[0]
+  const infoText = infoList.find((info) => info.id === id)
+
+  if (!infoText) return <NotFound />
+
   return (
     <InfoBackground id='info-bg'>
       <InfoContainer id='info-container'>
