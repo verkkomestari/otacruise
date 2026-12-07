@@ -243,7 +243,7 @@ const NavigationBar = () => {
   const lastClickTimeRef = useRef<number | null>(null)
   const navigateTo = useNavigate()
   const navigateToTop = () => {
-    navigateTo('/#top')
+    navigateTo('/')
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
   }
 
@@ -377,7 +377,7 @@ const NavigationBar = () => {
                 behavior: 'auto',
               })
             }}
-            to='/info/main'
+            to='/info'
           >
             Info
           </NavLink>

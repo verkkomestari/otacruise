@@ -80,7 +80,7 @@ const Card = ({ id, children }: CardProps) => {
 
   const handleClick = () => {
     window.scroll(0, 0)
-    navigateTo(`/info/${info.id}`)
+    navigateTo(info.id === 'main' ? '/info' : `/info/${info.id}`)
   }
 
   return (

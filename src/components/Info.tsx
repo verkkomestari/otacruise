@@ -49,7 +49,7 @@ const InfoNav = styled.ul`
 const Info = () => {
   const { id } = useParams()
 
-  const infoText = infoList.find((info) => info.id === id)
+  const infoText = infoList.find((info) => info.id === (id ?? 'main'))
 
   if (!infoText) return <NotFound />
 

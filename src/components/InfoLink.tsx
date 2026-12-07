@@ -25,7 +25,8 @@ const NavigationLink = styled(Link)`
 `
 
 const InfoLink = ({ info }: InfoLinkProps) => {
-  return <NavigationLink to={`/info/${info.id}`}>{info.title}</NavigationLink>
+  const to = info.id === 'main' ? '/info' : `/info/${info.id}`
+  return <NavigationLink to={to}>{info.title}</NavigationLink>
 }
 
 export default InfoLink

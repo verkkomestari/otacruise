@@ -56,13 +56,15 @@ function RoutedApp() {
   const { pathname } = useLocation();
 
   return (
-    <AppContainer id='top' $route={pathname}>
+    <AppContainer $route={pathname}>
       <GlobalStyle />
       <NavigationBar />
       <NavigationOffset />
       <ScrollToTop>
         <Routes>
           <Route path='/' element={<Home />} />
+          <Route path='/info' element={<Info />} />
+          <Route path='/info/main' element={<Navigate to='/info' replace />} />
           <Route path='/info/:id' element={<Info />} />
           <Route path='/tickets' element={<Tickets />} />
           <Route path='/privacy-notice' element={<PrivacyPolicy />} />
