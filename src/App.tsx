@@ -16,7 +16,6 @@ import Footer from './components/Footer';
 import ScrollToTop from './helpers/ScrollToTop';
 import styled, { createGlobalStyle, ThemeProvider } from 'styled-components';
 import { theme } from './theme';
-import CONSTS from './consts';
 
 const GlobalStyle = createGlobalStyle`
   *,
@@ -67,16 +66,7 @@ function RoutedApp() {
           <Route path='/info/:id' element={<Info />} />
           <Route path='/tickets' element={<Tickets />} />
           <Route path='/privacy-notice' element={<PrivacyPolicy />} />
-          <Route
-            path='/stop'
-            element={
-              CONSTS.RECRUITMENT_ENABLED ? (
-                <Navigate to='/recruitment' replace />
-              ) : (
-                <NotFound />
-              )
-            }
-          />
+          <Route path='/stop' element={<Navigate to='/recruitment' replace />} />
           <Route path='/recruitment' element={<Recruitment />} />
           <Route path='*' element={<NotFound />} />
         </Routes>

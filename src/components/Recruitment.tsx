@@ -27,6 +27,7 @@ const Container = styled.section`
 const Content = styled.div`
   width: min(100%, 640px);
   margin: 0 auto;
+  text-align: center;
 `;
 
 const Logo = styled.img`
@@ -46,7 +47,7 @@ const Title = styled.h1`
 
 const Description = styled.p`
   max-width: 36rem;
-  margin: 0 0 1.5rem;
+  margin: 0 auto 1.5rem;
   line-height: 1.7;
 `;
 
@@ -76,7 +77,8 @@ function Recruitment() {
             Otacruise is organized by an independent organization, Otaniemen
             Merikerho ry. We are now looking for the next batch of sailors to
             take the whole of Otaniemi to Stockholm and back again next year! If
-            you are interested, please fill out the application form below.
+            you want to be there to make that possible, fill the application
+            form below!
           </Description>
           <FormFrame
             src={FORM_URL}
