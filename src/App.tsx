@@ -4,6 +4,7 @@ import {
   BrowserRouter as Router,
   Routes,
   Route,
+  Navigate,
   useLocation,
 } from 'react-router-dom';
 import Info from './components/Info';
@@ -43,8 +44,7 @@ const AppContainer = styled.div<{ $route: string }>`
     if ($route.startsWith('/info')) return theme.colors.blue;
     if ($route === '/tickets') return theme.colors.egg;
     if ($route === '/privacy-notice') return theme.colors.blue;
-    if ($route === '/stop' && CONSTS.RECRUITMENT_ENABLED)
-      return theme.colors.blue;
+    if ($route === '/recruitment') return theme.colors.blue;
     return theme.colors.lightBlue;
   }};
 `;
@@ -70,9 +70,14 @@ function RoutedApp() {
           <Route
             path='/stop'
             element={
-              CONSTS.RECRUITMENT_ENABLED ? <Recruitment /> : <NotFound />
+              CONSTS.RECRUITMENT_ENABLED ? (
+                <Navigate to='/recruitment' replace />
+              ) : (
+                <NotFound />
+              )
             }
           />
+          <Route path='/recruitment' element={<Recruitment />} />
           <Route path='*' element={<NotFound />} />
         </Routes>
       </ScrollToTop>

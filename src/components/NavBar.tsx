@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import styled from 'styled-components'
 import pelastusrengas from '../assets/images/pelastusrengas.png'
+import CONSTS from '../consts'
 
 const brandBounce = `
   0% {
@@ -380,6 +381,21 @@ const NavigationBar = () => {
           >
             Info
           </NavLink>
+          {CONSTS.RECRUITMENT_ENABLED && (
+            <NavLink
+              onClick={() => {
+                setIsNavCollapsed(true)
+                window.scrollTo({
+                  top: 0,
+                  left: 0,
+                  behavior: 'auto',
+                })
+              }}
+              to='/recruitment'
+            >
+              Recruitment
+            </NavLink>
+          )}
         </NavLinks>
       </NavContainer>
     </Navigation>

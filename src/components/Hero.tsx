@@ -1,10 +1,10 @@
-import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import { animated, useTrail } from 'react-spring'
-import styled, { css } from 'styled-components'
-import otacruise from '../assets/images/otacruise.png'
-import CONSTS from '../consts'
-import { formatDateRange } from '../helpers/formatDate'
+import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { animated, useTrail } from 'react-spring';
+import styled, { css } from 'styled-components';
+import otacruise from '../assets/images/otacruise.png';
+import CONSTS from '../consts';
+import { formatDateRange } from '../helpers/formatDate';
 
 const HeroWrapper = styled.section`
   position: relative;
@@ -22,7 +22,7 @@ const HeroWrapper = styled.section`
   display: flex;
   justify-content: center;
   align-items: center;
-`
+`;
 
 const HeroContent = styled.div`
   width: min(100%, 1140px);
@@ -32,30 +32,30 @@ const HeroContent = styled.div`
   align-items: center;
   gap: 4rem;
   z-index: 1;
-`
+`;
 
 const HeroLogo = styled.img`
   width: min(90vw, 750px);
   height: auto;
-`
+`;
 
 const HeroMotto = styled.p`
   margin: 0;
   font-size: clamp(1.25rem, 3vw, 1.75rem);
   line-height: 1.4;
   padding-inline: 1rem;
-`
+`;
 
 const HeroDate = styled.p`
   margin: 0;
   font-size: clamp(1.5rem, 4vw, 2rem);
   font-weight: bold;
-`
+`;
 
 const RecruitmentPrompt = styled.p`
   margin: 0 0 1rem;
   font-size: clamp(1rem, 2.5vw, 1.25rem);
-`
+`;
 
 const heroCTAStyles = css`
   display: inline-block;
@@ -76,15 +76,15 @@ const heroCTAStyles = css`
     color: ${({ theme }) => theme.colors.cloud};
     background-color: ${({ theme }) => theme.colors.darkBlue};
   }
-`
+`;
 
 const HeroCTA = styled(Link)`
   ${heroCTAStyles}
-`
+`;
 
 const HeroReadMore = styled.button`
   ${heroCTAStyles}
-`
+`;
 
 const MottoDivider = styled.div`
   gap: 1rem;
@@ -93,7 +93,7 @@ const MottoDivider = styled.div`
   align-items: center;
   justify-content: center;
   text-align: center;
-`
+`;
 
 const HeroMascot = styled.img`
   position: absolute;
@@ -106,12 +106,12 @@ const HeroMascot = styled.img`
   @media (max-width: 480px) {
     display: none;
   }
-`
+`;
 
-const easeOut = (progress: number) => 1 - Math.pow(1 - progress, 3)
+const easeOut = (progress: number) => 1 - Math.pow(1 - progress, 3);
 
 interface HeroProps {
-  executeScroll: () => void
+  executeScroll: () => void;
 }
 
 const Hero = ({ executeScroll }: HeroProps) => {
@@ -119,7 +119,7 @@ const Hero = ({ executeScroll }: HeroProps) => {
     from: { opacity: 0, y: 40 },
     to: { opacity: 0, y: 40 },
     config: { duration: 400, easing: easeOut },
-  }))
+  }));
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -128,11 +128,11 @@ const Hero = ({ executeScroll }: HeroProps) => {
         to: { opacity: 1, y: 0 },
         reset: true,
         config: { duration: 400, easing: easeOut },
-      })
-    })
+      });
+    });
 
-    return () => cancelAnimationFrame(frame)
-  }, [trailApi])
+    return () => cancelAnimationFrame(frame);
+  }, [trailApi]);
 
   return (
     <HeroWrapper>
@@ -171,9 +171,11 @@ const Hero = ({ executeScroll }: HeroProps) => {
           {CONSTS.RECRUITMENT_ENABLED ? (
             <>
               <RecruitmentPrompt>
-                Interested in organizing Otacruise next year?
+                Otacruise 2026 has now concluded, thank you for attending and
+                see you next year! <br /> We are now looking for new sailors to
+                make Otacruise happen again next year!
               </RecruitmentPrompt>
-              <HeroCTA to='/stop'>Join the crew!</HeroCTA>
+              <HeroCTA to='/recruitment'>Join the crew!</HeroCTA>
             </>
           ) : (
             <HeroReadMore type='button' onClick={executeScroll}>
@@ -183,7 +185,7 @@ const Hero = ({ executeScroll }: HeroProps) => {
         </animated.div>
       </HeroContent>
     </HeroWrapper>
-  )
-}
+  );
+};
 
-export default Hero
+export default Hero;
