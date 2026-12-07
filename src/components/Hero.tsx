@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { animated, useTrail } from 'react-spring'
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 import otacruise from '../assets/images/otacruise.png'
 import CONSTS from '../consts'
 import { formatDateRange } from '../helpers/formatDate'
@@ -51,7 +52,12 @@ const HeroDate = styled.p`
   font-weight: bold;
 `
 
-const HeroCTA = styled.button`
+const RecruitmentPrompt = styled.p`
+  margin: 0 0 1rem;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+`
+
+const heroCTAStyles = css`
   display: inline-block;
   border: 2px solid ${({ theme }) => theme.colors.darkBlue};
   border-radius: 10px;
@@ -59,6 +65,7 @@ const HeroCTA = styled.button`
   color: ${({ theme }) => theme.colors.blue};
   background: transparent;
   font-size: 1.25rem;
+  text-decoration: none;
   cursor: pointer;
   transition:
     background-color 0.2s ease,
@@ -69,6 +76,14 @@ const HeroCTA = styled.button`
     color: ${({ theme }) => theme.colors.cloud};
     background-color: ${({ theme }) => theme.colors.darkBlue};
   }
+`
+
+const HeroCTA = styled(Link)`
+  ${heroCTAStyles}
+`
+
+const HeroReadMore = styled.button`
+  ${heroCTAStyles}
 `
 
 const MottoDivider = styled.div`
@@ -93,11 +108,11 @@ const HeroMascot = styled.img`
   }
 `
 
+const easeOut = (progress: number) => 1 - Math.pow(1 - progress, 3)
+
 interface HeroProps {
   executeScroll: () => void
 }
-
-const easeOut = (progress: number) => 1 - Math.pow(1 - progress, 3)
 
 const Hero = ({ executeScroll }: HeroProps) => {
   const [trail, trailApi] = useTrail(3, () => ({
@@ -153,9 +168,18 @@ const Hero = ({ executeScroll }: HeroProps) => {
             transform: trail[2].y.to((y) => `translateY(${y}px)`),
           }}
         >
-          <HeroCTA type='button' onClick={executeScroll}>
-            Read more!
-          </HeroCTA>
+          {CONSTS.RECRUITMENT_ENABLED ? (
+            <>
+              <RecruitmentPrompt>
+                Interested in organizing Otacruise next year?
+              </RecruitmentPrompt>
+              <HeroCTA to='/stop'>Join the crew!</HeroCTA>
+            </>
+          ) : (
+            <HeroReadMore type='button' onClick={executeScroll}>
+              Read more!
+            </HeroReadMore>
+          )}
         </animated.div>
       </HeroContent>
     </HeroWrapper>

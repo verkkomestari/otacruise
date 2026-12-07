@@ -1,0 +1,96 @@
+import { Link } from 'react-router-dom'
+import styled from 'styled-components'
+import mekeLogo from '../assets/images/meke.svg'
+
+const FORM_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLScUscb3WOKD2ibPzA4MmiRgFpfhzKHQhzWBEvT9at8jgaTkRw/viewform?embedded=true'
+const FORM_LINK =
+  'https://docs.google.com/forms/d/e/1FAIpQLScUscb3WOKD2ibPzA4MmiRgFpfhzKHQhzWBEvT9at8jgaTkRw/viewform?usp=sharing&ouid=114511201111352371470'
+
+const Page = styled.main`
+  min-height: 100vh;
+  padding: 2rem 1rem 6rem;
+  background: ${({ theme }) => theme.colors.blue};
+`
+
+const Container = styled.section`
+  width: min(100%, 900px);
+  margin: 2rem auto 0;
+  padding: 1.5rem;
+  border-radius: ${({ theme }) => theme.radii.panel};
+  background: ${({ theme }) => theme.colors.white};
+
+  @media (min-width: 768px) {
+    padding: 3rem;
+  }
+`
+
+const Logo = styled.img`
+  display: block;
+  width: min(100%, 35rem);
+  height: auto;
+  margin: 0 auto 2rem;
+`
+
+const Title = styled.h1`
+  margin: 0 0 0.75rem;
+  color: ${({ theme }) => theme.colors.darkBlue};
+  font-family: ${({ theme }) => theme.fonts.display};
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.2;
+`
+
+const Description = styled.p`
+  margin: 0 0 1.5rem;
+  line-height: 1.7;
+`
+
+const HomeLink = styled(Link)`
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: ${({ theme }) => theme.colors.darkBlue};
+  font-weight: 700;
+  text-underline-offset: 3px;
+`
+
+const FormFrame = styled.iframe`
+  display: block;
+  width: 100%;
+  height: 1000px;
+  border: 0;
+`
+
+const OpenFormLink = styled.a`
+  display: inline-block;
+  margin-top: 1rem;
+  color: ${({ theme }) => theme.colors.darkBlue};
+  font-weight: 700;
+  text-underline-offset: 3px;
+`
+
+function Recruitment() {
+  return (
+    <Page>
+      <Container>
+        <Logo src={mekeLogo} alt='Otaniemen Merikerho' />
+        <HomeLink to='/'>Back to front page</HomeLink>
+        <Title>Join the crew</Title>
+        <Description>
+          Interested in joining the Otacruise team? Fill in the recruitment
+          form below.
+        </Description>
+        <FormFrame
+          src={FORM_URL}
+          title='Otacruise recruitment form'
+          loading='lazy'
+          referrerPolicy='no-referrer-when-downgrade'
+        />
+        <OpenFormLink href={FORM_LINK} target='_blank' rel='noreferrer'>
+          Open the form in a new tab
+        </OpenFormLink>
+      </Container>
+    </Page>
+  )
+}
+
+export default Recruitment

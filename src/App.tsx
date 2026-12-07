@@ -9,11 +9,13 @@ import {
 import Info from './components/Info';
 import Tickets from './components/Tickets';
 import PrivacyPolicy from './components/PrivacyPolicy';
+import Recruitment from './components/Recruitment';
 import NotFound from './components/NotFound';
 import Footer from './components/Footer';
 import ScrollToTop from './helpers/ScrollToTop';
 import styled, { createGlobalStyle, ThemeProvider } from 'styled-components';
 import { theme } from './theme';
+import CONSTS from './consts';
 
 const GlobalStyle = createGlobalStyle`
   *,
@@ -41,6 +43,8 @@ const AppContainer = styled.div<{ $route: string }>`
     if ($route.startsWith('/info')) return theme.colors.blue;
     if ($route === '/tickets') return theme.colors.egg;
     if ($route === '/privacy-notice') return theme.colors.blue;
+    if ($route === '/stop' && CONSTS.RECRUITMENT_ENABLED)
+      return theme.colors.blue;
     return theme.colors.lightBlue;
   }};
 `;
@@ -63,6 +67,12 @@ function RoutedApp() {
           <Route path='/info/:id' element={<Info />} />
           <Route path='/tickets' element={<Tickets />} />
           <Route path='/privacy-notice' element={<PrivacyPolicy />} />
+          <Route
+            path='/stop'
+            element={
+              CONSTS.RECRUITMENT_ENABLED ? <Recruitment /> : <NotFound />
+            }
+          />
           <Route path='*' element={<NotFound />} />
         </Routes>
       </ScrollToTop>
