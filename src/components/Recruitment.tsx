@@ -78,9 +78,9 @@ function Recruitment() {
           <Description>
             Otacruise is organized by an independent organization, Otaniemen
             Merikerho ry. We are now looking for the next batch of sailors to
-            take the whole of Otaniemi to Stockholm and back again next year! If
-            you want to be there to make that possible, fill the application
-            form below! The application is open until{' '}
+            take the whole of Otaniemi to Stockholm and back again next year!
+            Want to help steer the ship and make it happen? Apply via the form
+            below! The application is open until{' '}
             {formatDate(CONSTS.RECRUITMENT_DEADLINE_DATE)}.
           </Description>
           <FormFrame
