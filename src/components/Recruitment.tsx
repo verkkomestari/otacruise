@@ -1,5 +1,7 @@
 import styled from 'styled-components';
 import mekeLogo from '../assets/images/meke.svg';
+import CONSTS from '../consts';
+import { formatDate } from '../helpers/formatDate';
 
 const FORM_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLScUscb3WOKD2ibPzA4MmiRgFpfhzKHQhzWBEvT9at8jgaTkRw/viewform?embedded=true';
@@ -72,13 +74,14 @@ function Recruitment() {
       <Container>
         <Content>
           <Logo src={mekeLogo} alt='Otaniemen Merikerho' />
-          <Title>Join the crew</Title>
+          <Title>Join the crew?</Title>
           <Description>
             Otacruise is organized by an independent organization, Otaniemen
             Merikerho ry. We are now looking for the next batch of sailors to
             take the whole of Otaniemi to Stockholm and back again next year! If
             you want to be there to make that possible, fill the application
-            form below!
+            form below! The application is open until{' '}
+            {formatDate(CONSTS.RECRUITMENT_DEADLINE_DATE)}.
           </Description>
           <FormFrame
             src={FORM_URL}
